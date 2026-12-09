@@ -2,7 +2,7 @@ def test_list_pokemon_returns_all(client):
     response = client.get("/pokemon")
     data = response.get_json()
     assert response.status_code == 200
-    assert data["count"] == 16
+    assert data["count"] == 49
     assert len(data["pokemon"]) == data["count"]
 
 
@@ -16,19 +16,20 @@ def test_list_pokemon_entries_have_required_fields(client):
 def test_filter_by_type(client):
     data = client.get("/pokemon?type=fire").get_json()
     names = [p["name"] for p in data["pokemon"]]
-    assert names == ["Charmander", "Charmeleon", "Charizard"]
+    assert names == ["Charmander", "Charmeleon", "Charizard", "Vulpix", "Ninetales", "Growlithe", "Arcanine"]
 
 
 def test_filter_by_type_includes_secondary_types(client):
     data = client.get("/pokemon?type=poison").get_json()
     names = [p["name"] for p in data["pokemon"]]
-    assert data["count"] == 4
+    assert data["count"] == 9
     assert "Gengar" in names
     assert "Bulbasaur" in names
+    assert "Beedrill" in names
 
 
-def test_filter_by_unknown_type_returns_empty(client):
-    data = client.get("/pokemon?type=dragon").get_json()
+def test_filter_by_missing_type_returns_empty(client):
+    data = client.get("/pokemon?type=steel").get_json()
     assert data["count"] == 0
     assert data["pokemon"] == []
 
