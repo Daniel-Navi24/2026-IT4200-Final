@@ -30,6 +30,7 @@ pytest
 | --- | --- | --- |
 | GET | `/` | Welcome message and list of endpoints |
 | GET | `/pokemon` | All Pokemon, optionally filtered with `?type=` |
+| GET | `/pokemon/bug` | All Bug type Pokemon |
 | GET | `/pokemon/<id>` | One Pokemon by id |
 | GET | `/pokemon/name/<name>` | One Pokemon by name |
 | GET | `/pokemon/<id>/evolution` | Evolution chain starting at that Pokemon |

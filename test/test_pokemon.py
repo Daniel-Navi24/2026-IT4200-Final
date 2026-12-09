@@ -63,3 +63,13 @@ def test_get_pokemon_by_name_is_case_insensitive(client):
 def test_get_pokemon_by_name_not_found(client):
     response = client.get("/pokemon/name/Missingno")
     assert response.status_code == 404
+
+
+def test_bug_type_endpoint(client):
+    response = client.get("/pokemon/bug")
+    assert response.status_code == 200
+    data = response.get_json()
+    names = [p["name"] for p in data["pokemon"]]
+    assert data["count"] == 8
+    assert "Caterpie" in names
+    assert "Scyther" in names

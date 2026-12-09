@@ -87,6 +87,12 @@ def list_pokemon():
     return jsonify({"count": len(results), "pokemon": results})
 
 
+@app.route("/pokemon/bug", methods=["GET"])
+def bug_pokemon():
+    results = [p for p in POKEMON if "Bug" in p["type"]]
+    return jsonify({"count": len(results), "pokemon": results})
+
+
 @app.route("/pokemon/<int:pokemon_id>", methods=["GET"])
 def get_pokemon(pokemon_id):
     pokemon = find_by_id(pokemon_id)
