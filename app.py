@@ -1,6 +1,8 @@
 from flask import Flask, jsonify, request
 import random
 
+from areas import AREAS
+
 app = Flask(__name__)
 
 POKEMON = [
@@ -142,6 +144,19 @@ def get_stats(pokemon_id):
 def list_types():
     types = sorted({t for p in POKEMON for t in p["types"]})
     return jsonify({"count": len(types), "types": types})
+
+
+@app.route("/areas", methods=["GET"])
+def list_areas():
+    return jsonify({"count": len(AREAS), "areas": AREAS})
+
+
+@app.route("/areas/<region>", methods=["GET"])
+def get_area(region):
+    for area in AREAS:
+        if area["region"].lower() == region.lower():
+            return jsonify(area)
+    return jsonify({"error": f"Region {region} not found"}), 404
 
 
 @app.route("/random", methods=["GET"])

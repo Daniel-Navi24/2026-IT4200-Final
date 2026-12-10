@@ -36,6 +36,8 @@ pytest
 | GET | `/pokemon/<id>/evolution` | Evolution chain starting at that Pokemon |
 | GET | `/pokemon/<id>/stats` | Base stats and stat total |
 | GET | `/types` | Every type in the dataset |
+| GET | `/areas` | Every region and its towns |
+| GET | `/areas/<region>` | One region and its towns |
 | GET | `/random` | A random Pokemon |
 | GET | `/battle?first=<id>&second=<id>` | Compare two Pokemon by stat total |
 | POST | `/pokemon` | Add a Pokemon |
