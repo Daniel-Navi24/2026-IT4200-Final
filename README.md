@@ -43,3 +43,12 @@ pytest
 | GET | `/random` | A random Pokemon |
 | GET | `/battle?first=<id>&second=<id>` | Compare two Pokemon by stat total |
 | POST | `/pokemon` | Add a Pokemon |
+
+## Final Exam Tasks Completed
+
+- **Task 1: Merge Conflict.** Created a conflict in the README and resolved it.
+- **Task 2 & 3: Semantic Versioning.** Tagged `v1.0.0` for initial release and `v1.1.0` for the new `/pokemon/top` endpoint.
+- **Task 4: Unit Tests.** Added `test/test_top_pokemon.py` to test the new endpoint.
+- **Task 5 & 6: Github Workflows.** Created `.github/workflows/python-app.yml` to run tests on push. Also fixed two pre-existing bugs in `app.py` so the workflow passes.
+- **Task 7: Dockerfile.** Added a Dockerfile to run the Flask app.
+- **Task 8, 9, 10: Terraform.** Created `terraform/main.tf` to provision an ECR repo, ECS cluster, and two task definitions.
