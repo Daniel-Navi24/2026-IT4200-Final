@@ -1,6 +1,8 @@
 # IT4200 Final
 
+An awesome and simple Flask API
 An awesome Flask API that returns Pokemon data as JSON.
+A simple Flask API that returns Pokemon data as JSON.
 
 ## Setup
 
