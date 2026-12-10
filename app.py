@@ -216,3 +216,8 @@ def add_pokemon():
 
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=8000)
+
+@app.route("/pokemon/top", methods=["GET"])
+def top_pokemon():
+    sorted_pokemon = sorted(POKEMON, key=lambda p: total_stats(p), reverse=True)
+    return jsonify(sorted_pokemon[:5])
